@@ -2,9 +2,7 @@
   "login": "monishpatalay",
   "given": "Monish",
   "surname": "Patalay",
-  "initials": "MP",
   "location": "California, USA",
-  "roles": ["AI ENGINEER", "FULL-STACK DEVELOPER", "SHIPS END TO END"],
   "about": {
     "occupation": "AI Engineer & Full-Stack Developer",
     "education": "M.S. Computer Science, 2026",
@@ -12,9 +10,9 @@
     "statement": ["Builds intelligent systems", "and ships them end to end."]
   },
   "links": [
-    { "gate": "A1", "name": "Portfolio", "label": "monishpatalay.dev", "url": "https://monishpatalay.dev", "icon": "globe" },
-    { "gate": "A2", "name": "LinkedIn", "label": "in/monish-patalay", "url": "https://www.linkedin.com/in/monish-patalay/", "icon": "people" },
-    { "gate": "A3", "name": "Email", "label": "monish.patalay@gmail.com", "url": "mailto:monish.patalay@gmail.com", "icon": "mail" }
+    { "name": "Portfolio", "label": "monishpatalay.dev", "url": "https://monishpatalay.dev", "icon": "globe" },
+    { "name": "LinkedIn", "label": "in/monish-patalay", "url": "https://www.linkedin.com/in/monish-patalay/", "icon": "people" },
+    { "name": "Email", "label": "monish.patalay@gmail.com", "url": "mailto:monish.patalay@gmail.com", "icon": "mail" }
   ],
   "projects": {
     "pulse-feed": "Short-video feed that re-ranks live as you like, watch or skip",

@@ -2,11 +2,10 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { render } from './build.mjs';
-import { flights } from './flights.mjs';
-import { checkDigit, machineLines, stampsFrom } from './panels/passport.mjs';
-import { wrap } from './panels/passes.mjs';
-import { flow } from './panels/trunk.mjs';
-import { yearStats } from './panels/window.mjs';
+import { listed, mergedElsewhere } from './pulls.mjs';
+import { pack } from './panels/constellations.mjs';
+import { wrap } from './panels/projects.mjs';
+import { yearStats } from './panels/year.mjs';
 
 const profile = JSON.parse(readFileSync(new URL('../profile.json', import.meta.url), 'utf8'));
 const pr = (name, state, stars, number, title = 'fix: a bug') => ({
@@ -29,28 +28,20 @@ const data = {
   }),
 };
 
-test('passport check digits follow the ICAO 9303 sample document', () => {
-  assert.equal(checkDigit('L898902C3'), 6);
-  assert.equal(checkDigit('740812'), 2);
-  assert.deepEqual(machineLines(data, profile).map((l) => l.length), [44, 44]);
+test('log lists other projects first, merged before open, and drops closed pull requests', () => {
+  assert.deepEqual(listed(list, profile.login).map((p) => p.number), [4, 3, 1, 2]);
 });
 
-test('board lists other projects first, landed before boarding, and drops closed pull requests', () => {
-  assert.deepEqual(flights(list, profile.login).map((p) => p.number), [4, 3, 1, 2]);
-});
-
-test('stamps count merges per outside repository', () => {
-  const stamp = { repo: 'merged-small', date: '03 FEB 2026' };
-  assert.deepEqual(stampsFrom(list, profile.login), [{ ...stamp, count: 2 }]);
-  assert.deepEqual(stampsFrom([...list, pr('z/merged-small', 'MERGED', 1, 6)], profile.login), [{ ...stamp, count: 2 }, { ...stamp, count: 1 }]);
+test('comets name each outside repository once, even when two share a name', () => {
+  assert.deepEqual(mergedElsewhere(list, profile.login), ['merged-small']);
+  assert.deepEqual(mergedElsewhere([...list, pr('z/merged-small', 'MERGED', 1, 6)], profile.login), ['merged-small', 'merged-small']);
 });
 
 test('layout helpers keep every item and stay in bounds', () => {
-  const rows = flow([60, 50, 40, 90].map((width) => ({ width })), 120, 5);
-  assert.deepEqual(rows.map((row) => row.length), [2, 1, 1]);
-  assert.ok(rows.flat().every((it) => it.x - it.width / 2 >= 0 && it.x + it.width / 2 <= 120));
+  const groups = [4, 6, 8, 12, 1].map((n, i) => [`g${i}`, Array(n).fill('x')]);
+  assert.deepEqual(pack(groups, 10).map((row) => row.map(([name]) => name)), [['g0', 'g1'], ['g2'], ['g3'], ['g4']]);
   assert.deepEqual(wrap('one two three four', 8, 2), ['one two', 'three…']);
-  assert.deepEqual(wrap('abcdefghijkl', 8, 2).at(-1), 'abcdefg…');
+  assert.deepEqual(wrap('abcdefghijkl', 8, 2), ['abcdefg…']);
 });
 
 test('year stats count active days and find the busiest one', () => {

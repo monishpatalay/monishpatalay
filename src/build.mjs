@@ -3,31 +3,18 @@
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { load } from './github.mjs';
 import { readme } from './readme.mjs';
-import { hero } from './panels/hero.mjs';
-import { signs } from './panels/signs.mjs';
-import { passport } from './panels/passport.mjs';
-import { trunk } from './panels/trunk.mjs';
-import { board } from './panels/board.mjs';
-import { passes } from './panels/passes.mjs';
-import { window } from './panels/window.mjs';
-
-const themed = (name, draw) => ({
-  [`${name}-day`]: draw('day', false),
-  [`${name}-night`]: draw('night', false),
-  [`${name}-phone`]: draw('night', true),
-});
-const single = (name, draw) => ({ [name]: draw(false), [`${name}-phone`]: draw(true) });
+import { orrery } from './panels/orrery.mjs';
+import { signals } from './panels/signals.mjs';
+import { about } from './panels/about.mjs';
+import { constellations } from './panels/constellations.mjs';
+import { projects } from './panels/projects.mjs';
+import { comets } from './panels/comets.mjs';
+import { year } from './panels/year.mjs';
 
 export function render(data, profile) {
-  const files = {
-    ...themed('hero', (theme, narrow) => hero(data, profile, theme, narrow)),
-    ...signs(profile),
-    ...passport(data, profile),
-    ...single('trunk', (narrow) => trunk(profile, narrow)),
-    ...single('board', (narrow) => board(data, profile, narrow)),
-    ...passes(data, profile),
-    ...themed('window', (theme, narrow) => window(data, theme, narrow)),
-  };
+  const panels = Object.entries({ orrery, about, constellations, comets, year })
+    .flatMap(([name, draw]) => [[name, draw(data, profile, false)], [`${name}-phone`, draw(data, profile, true)]]);
+  const files = { ...Object.fromEntries(panels), ...signals(data, profile), ...projects(data, profile) };
   return { files, readme: readme(data, profile, files) };
 }
 

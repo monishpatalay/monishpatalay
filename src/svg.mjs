@@ -1,20 +1,23 @@
-// Shared drawing kit: page shell, fonts, small shapes and the split-flap cell.
+// Shared drawing kit: page shell, fonts, colours, small shapes and the starfield.
 import { readFileSync } from 'node:fs';
 
-const FONT_FILES = { cond: 'condensed', body: 'body', mono: 'mono' };
-const fontFace = (key) => {
-  const data = readFileSync(new URL(`./fonts/${FONT_FILES[key]}.woff2`, import.meta.url)).toString('base64');
-  return `@font-face{font-family:${key};src:url(data:font/woff2;base64,${data}) format("woff2")}`;
+const fontFace = (name) => {
+  const data = readFileSync(new URL(`./fonts/${name}.woff2`, import.meta.url)).toString('base64');
+  return `@font-face{font-family:${name};src:url(data:font/woff2;base64,${data}) format("woff2")}`;
 };
-const FONT_RULES = `.cond{font-family:cond,"Arial Narrow",sans-serif}.body{font-family:body,Helvetica,sans-serif}.mono{font-family:mono,Menlo,monospace}`;
+// The dark outline keeps background stars from landing inside a word.
+const FONT_RULES = 'text{paint-order:stroke;stroke:#0f1639;stroke-width:6px;stroke-linejoin:round}.roman{font-family:roman,Georgia,serif}.italic{font-family:italic,Georgia,serif}.body{font-family:body,Helvetica,sans-serif}';
 
-export const INK = { yellow: '#ffcc1f', black: '#15161a', flap: '#23252c', glyph: '#f6f1e4', dim: '#a3a5ad', amber: '#ffb52e', green: '#63e08c' };
+export const INK = { ivory: '#f6eedb', dim: '#b3bad8', brass: '#e8c57c', line: '#36417a' };
 
 const ENTITIES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 export const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ENTITIES[c]);
 export const r = (n) => Number(n.toFixed(2));
 export const range = (n) => Array.from({ length: n }, (_, i) => i);
-export const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+export const plural = (n, word) => `${n.toLocaleString('en-US')} ${word}${n === 1 ? '' : 's'}`;
+export const fit = (s, max) => (s.length > max ? `${s.slice(0, max - 1).trimEnd()}…` : s);
+// Shrinks long text to the width it has; 0.5em is a generous average letter for these fonts.
+export const shrink = (value, size, width) => Math.min(size, width / (Math.max(value.length, 1) * 0.5));
 
 // Stable "random" numbers, so an unchanged day builds byte-identical files.
 export function random(seed) {
@@ -30,78 +33,42 @@ export function random(seed) {
 export const rect = (x, y, w, h, fill, extra = '') => `<rect x="${r(x)}" y="${r(y)}" width="${r(w)}" height="${r(h)}" fill="${fill}" ${extra}/>`;
 export const circle = (x, y, radius, fill, extra = '') => `<circle cx="${r(x)}" cy="${r(y)}" r="${r(radius)}" fill="${fill}" ${extra}/>`;
 export const path = (d, fill, extra = '') => `<path d="${d}" fill="${fill}" ${extra}/>`;
-export const at = (x, y, body, extra = '') => `<g transform="translate(${r(x)} ${r(y)})${extra}">${body}</g>`;
-export function text(x, y, size, fill, value, { font = 'cond', anchor = 'start', spacing = 0, extra = '' } = {}) {
-  return `<text class="${font}" x="${r(x)}" y="${r(y)}" font-size="${r(size)}" fill="${fill}"${anchor === 'start' ? '' : ` text-anchor="${anchor}"`}${spacing ? ` letter-spacing="${spacing}"` : ''} ${extra}>${esc(value)}</text>`;
+export const line = (d, colour, width = 1, extra = '') => path(d, 'none', `stroke="${colour}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round" ${extra}`);
+export const at = (x, y, body) => `<g transform="translate(${r(x)} ${r(y)})">${body}</g>`;
+export function text(x, y, size, fill, value, { font = 'roman', anchor = 'start' } = {}) {
+  return `<text class="${font}" x="${r(x)}" y="${r(y)}" font-size="${r(size)}" fill="${fill}"${anchor === 'start' ? '' : ` text-anchor="${anchor}"`}>${esc(value)}</text>`;
 }
-// Trims a label to what fits; condensed caps run about 0.47em wide, mono 0.6em.
-export const fit = (value, width, size, em = 0.47) => {
-  const max = Math.floor(width / (size * em));
-  return value.length <= max ? value : `${value.slice(0, max - 1).trimEnd()}…`;
-};
 
-export function page({ w, h, title, fonts, css = '', defs = '', body }) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="${esc(title)}">
+// Alternating long and short rays around a sun of this radius.
+export const sunRays = (radius, count, reach) => line(range(count).map((i) => {
+  const angle = (i * 2 * Math.PI) / count;
+  const [from, to] = [radius + reach * 0.35, radius + reach * (i % 2 ? 0.65 : 1)];
+  return `M${r(Math.cos(angle) * from)} ${r(Math.sin(angle) * from)}L${r(Math.cos(angle) * to)} ${r(Math.sin(angle) * to)}`;
+}).join(''), '#ffc861', 1.6);
+
+export const SUN_DEFS = `<radialGradient id="sun" cx=".42" cy=".36" r=".72"><stop stop-color="#fff3c4"/><stop offset=".55" stop-color="#ffc552"/><stop offset="1" stop-color="#f0842a"/></radialGradient>
+<radialGradient id="corona"><stop offset=".3" stop-color="#ffb443" stop-opacity=".62"/><stop offset=".6" stop-color="#f2762e" stop-opacity=".2"/><stop offset="1" stop-color="#f2762e" stop-opacity="0"/></radialGradient>`;
+const SKY_DEFS = '<radialGradient id="space" cx=".5" cy=".42" r=".85"><stop stop-color="#18204c"/><stop offset=".55" stop-color="#0c1230"/><stop offset="1" stop-color="#070b1d"/></radialGradient>';
+const SKY_CSS = '@keyframes twinkle{0%,100%{opacity:1}50%{opacity:.2}}.tw{animation:twinkle 5s ease-in-out infinite}';
+
+// Deep sky with a scatter of stars, a few of which twinkle.
+function sky(w, h, seed) {
+  const rnd = random(seed);
+  const stars = (n, width, extra) => line(range(n).map(() => `M${r(rnd() * w)} ${r(rnd() * h)}h0`).join(''), '#fff', width, extra);
+  const n = Math.round((w * h) / 4200);
+  return `${rect(0, 0, w, h, 'url(#space)')}${stars(n, 1, 'opacity=".45"')}${stars(Math.round(n / 3), 1.7, 'opacity=".7"')}${[0, 1.7, 3.3].map((d) => stars(4, 2.4, `class="tw" style="animation-delay:-${d}s"`)).join('')}`;
+}
+
+// One panel: rounded night sky with `body` on top. `gap` leaves clear space underneath.
+export function page({ w, h, gap = 0, title, css = '', defs = '', body }) {
+  const fonts = ['roman', 'italic', 'body'].filter((name) => name === 'roman' || body.includes(`class="${name}"`));
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h + gap}" width="${w}" height="${h + gap}" role="img" aria-label="${esc(title)}">
 <title>${esc(title)}</title>
-<style>${fonts.map(fontFace).join('')}${FONT_RULES}${css}@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style>
-<defs>${defs}</defs>
-${body}
+<style>${fonts.map(fontFace).join('')}${FONT_RULES}${SKY_CSS}${css}@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<defs>${SKY_DEFS}${defs}<clipPath id="edge">${rect(0, 0, w, h, '#000', 'rx="14"')}</clipPath></defs>
+<g clip-path="url(#edge)">${sky(w, h, title.split(/[^A-Za-z ]/)[0])}
+${body}</g>
+${rect(0.5, 0.5, w - 1, h - 1, 'none', `rx="14" stroke="${INK.line}"`)}
 </svg>
 `;
-}
-
-/*
- * Split-flap cells. A cell holds a list of faces and always rests on the first one.
- * Each change drops the old top half, then swings the new bottom half down over the old.
- * The first face is repeated at the end, so the loop restarts without a visible jump, and
- * with animation off (reduced motion, static previews) the cell simply shows its real value.
- * Faces are hidden outside their turn; stacked ones would bleed through the clip edges.
- */
-const FLIP_SECONDS = 0.16;
-const INSTANT = 0.001;
-const [UP, FLAT] = ['transform:scaleY(1)', 'transform:scaleY(0)'];
-const [SHOW, HIDE] = ['visibility:visible', 'visibility:hidden'];
-
-export function flapDeck(name, { seconds, changes }) {
-  const frames = (steps) => steps.map(([t, rule]) => `${Number(((t / seconds) * 100).toFixed(4))}%{${rule}}`).join('');
-  const last = changes.length;
-  const css = range(last + 1).map((i) => {
-    const [arrive, leave] = [changes[i - 1], changes[i]];
-    const top = [
-      ...(i > 0 ? [[0, `${HIDE};${UP}`], [arrive, `${HIDE};${UP}`], [arrive + INSTANT, `${SHOW};${UP}`]] : [[0, `${SHOW};${UP}`]]),
-      ...(i < last ? [[leave, `${SHOW};${UP}`], [leave + FLIP_SECONDS / 2, `${HIDE};${FLAT}`], [seconds, `${HIDE};${FLAT}`]] : [[seconds, `${SHOW};${UP}`]]),
-    ];
-    const bottom = [
-      ...(i > 0 ? [[0, `${HIDE};${FLAT}`], [arrive + FLIP_SECONDS / 2, `${HIDE};${FLAT}`], [arrive + FLIP_SECONDS, `${SHOW};${UP}`]] : [[0, `${SHOW};${UP}`]]),
-      ...(i < last ? [[leave + FLIP_SECONDS, `${SHOW};${UP}`], [leave + FLIP_SECONDS + INSTANT, `${HIDE};${UP}`], [seconds, `${HIDE};${UP}`]] : [[seconds, `${SHOW};${UP}`]]),
-    ];
-    return [['t', top], ['b', bottom]].map(([side, steps]) => {
-      const id = `${name}${side}${i}`;
-      return `@keyframes ${id}{${frames(steps)}}.${id}{${i > 0 ? `${HIDE};` : ''}animation:${id} ${seconds}s linear infinite}`;
-    }).join('');
-  }).join('');
-  return { name, css, count: last };
-}
-
-const BIG_CELL = 36; // smaller cells skip the hinge gap: across small words it looks like strikethrough
-export function flapSize(id, w, h) {
-  const gap = h > BIG_CELL ? 0.6 : 0;
-  return { id, w, h, defs: `<clipPath id="${id}t"><rect x="0" y="${r(-h / 2)}" width="${w}" height="${r(h / 2 - gap)}" rx="2"/></clipPath><clipPath id="${id}b"><rect x="0" y="${gap}" width="${w}" height="${r(h / 2 - gap)}" rx="2"/></clipPath>` };
-}
-
-// faces: strings, or { text, fill } objects; faces.length must equal deck.count.
-export function flap(deck, size, x, y, faces, { font = size.h * 0.86, fill = INK.glyph, align = 'middle', delay = 0, tile = INK.flap } = {}) {
-  const { w, h, id } = size;
-  const tx = align === 'middle' ? w / 2 : h * 0.24;
-  const half = (face, side) => {
-    const { text: value, fill: ink = fill } = typeof face === 'string' ? { text: face } : face;
-    const shade = side === 't' ? `<rect x="0" y="${-h / 2}" width="${w}" height="${h / 2}" fill="#fff" opacity=".05"/>` : '';
-    const label = value === ' ' ? '' : `<text x="${r(tx)}" y="${r(font * 0.35)}" font-size="${r(font)}" fill="${ink}"${align === 'middle' ? ' text-anchor="middle"' : ''}>${esc(value)}</text>`;
-    return `<g clip-path="url(#${id}${side})"><rect x="0" y="${-h / 2}" width="${w}" height="${h}" fill="${tile}"/>${shade}${label}</g>`;
-  };
-  const hinge = h > BIG_CELL ? rect(0, -1, w, 2, '#0b0c0f') : '';
-  const wrap = (cls, body) => `<g class="${cls}"${delay ? ` style="animation-delay:${r(delay)}s"` : ''}>${body}</g>`;
-  const loop = [...faces, faces[0]];
-  const side = (key) => loop.map((face, i) => wrap(`${deck.name}${key}${i}`, half(face, key)));
-  return at(x, y + h / 2, side('t').reverse().join('') + side('b').join('') + hinge);
 }
