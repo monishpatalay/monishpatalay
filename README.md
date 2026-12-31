@@ -5,7 +5,7 @@
 <picture>
   <source media="(max-width: 900px)" srcset="dist/hero-phone.svg">
   <source media="(prefers-color-scheme: dark)" srcset="dist/hero-night.svg">
-  <img src="dist/hero-day.svg" width="100%" alt="Departures board: Monish Patalay, AI Engineer &amp; Full-Stack Developer. 543 contributions, 13 pull requests raised, 5 merged.">
+  <img src="dist/hero-day.svg" width="100%" alt="Departures board: Monish Patalay, AI Engineer &amp; Full-Stack Developer. 544 contributions, 13 pull requests raised, 5 merged.">
 </picture>
 </p>
 
@@ -58,7 +58,7 @@
 <picture>
   <source media="(max-width: 900px)" srcset="dist/window-phone.svg">
   <source media="(prefers-color-scheme: dark)" srcset="dist/window-night.svg">
-  <img src="dist/window-day.svg" width="100%" alt="483 contributions in the last year. 51 active days, busiest: 20 OCT with 50.">
+  <img src="dist/window-day.svg" width="100%" alt="484 contributions in the last year. 53 active days, busiest: 20 OCT with 49.">
 </picture>
 </p>
 
