@@ -1,27 +1,65 @@
-# 💫 About Me:
-💻 Software Engineer Sharing about my journey and learnings in tech <br>👨‍🎓 Studying Computer Science at California State University - Los Angeles <br> Learning<br>🧑‍💻 Currently Learning about Next.js <br>
+<!-- Built by src/build.mjs. Edit profile.json, not this file. -->
+<div align="center">
 
+<p>
+<picture>
+  <source media="(max-width: 900px)" srcset="dist/hero-phone.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="dist/hero-night.svg">
+  <img src="dist/hero-day.svg" width="100%" alt="Departures board: Monish Patalay, AI Engineer &amp; Full-Stack Developer. 543 contributions, 13 pull requests raised, 5 merged.">
+</picture>
+</p>
 
-## 🌐 Socials:
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-%230077B5.svg?logo=linkedin&logoColor=white)](https://linkedin.com/in/monish-patalay) 
+<a href="https://monishpatalay.dev"><img src="dist/gate-a1.svg" width="270" alt="Gate A1: Portfolio, monishpatalay.dev"></a> <a href="https://www.linkedin.com/in/monish-patalay/"><img src="dist/gate-a2.svg" width="270" alt="Gate A2: LinkedIn, in/monish-patalay"></a> <a href="mailto:monish.patalay@gmail.com"><img src="dist/gate-a3.svg" width="270" alt="Gate A3: Email, monish.patalay@gmail.com"></a>
 
-# 💻 Tech Stack:
-![C](https://img.shields.io/badge/c-%2300599C.svg?style=plastic&logo=c&logoColor=white) ![C++](https://img.shields.io/badge/c++-%2300599C.svg?style=plastic&logo=c%2B%2B&logoColor=white) ![CSS3](https://img.shields.io/badge/css3-%231572B6.svg?style=plastic&logo=css3&logoColor=white) ![Dart](https://img.shields.io/badge/dart-%230175C2.svg?style=plastic&logo=dart&logoColor=white) ![HTML5](https://img.shields.io/badge/html5-%23E34F26.svg?style=plastic&logo=html5&logoColor=white) ![JavaScript](https://img.shields.io/badge/javascript-%23323330.svg?style=plastic&logo=javascript&logoColor=%23F7DF1E) ![Java](https://img.shields.io/badge/java-%23ED8B00.svg?style=plastic&logo=openjdk&logoColor=white) ![GraphQL](https://img.shields.io/badge/-GraphQL-E10098?style=plastic&logo=graphql&logoColor=white) ![Kotlin](https://img.shields.io/badge/kotlin-%237F52FF.svg?style=plastic&logo=kotlin&logoColor=white) ![Go](https://img.shields.io/badge/go-%2300ADD8.svg?style=plastic&logo=go&logoColor=white) ![LaTeX](https://img.shields.io/badge/latex-%23008080.svg?style=plastic&logo=latex&logoColor=white) ![Markdown](https://img.shields.io/badge/markdown-%23000000.svg?style=plastic&logo=markdown&logoColor=white) ![Python](https://img.shields.io/badge/python-3670A0?style=plastic&logo=python&logoColor=ffdd54) ![R](https://img.shields.io/badge/r-%23276DC3.svg?style=plastic&logo=r&logoColor=white) ![PHP](https://img.shields.io/badge/php-%23777BB4.svg?style=plastic&logo=php&logoColor=white) ![PowerShell](https://img.shields.io/badge/PowerShell-%235391FE.svg?style=plastic&logo=powershell&logoColor=white) ![Windows Terminal](https://img.shields.io/badge/Windows%20Terminal-%234D4D4D.svg?style=plastic&logo=windows-terminal&logoColor=white) ![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?style=plastic&logo=typescript&logoColor=white) ![AWS](https://img.shields.io/badge/AWS-%23FF9900.svg?style=plastic&logo=amazon-aws&logoColor=white) ![Netlify](https://img.shields.io/badge/netlify-%23000000.svg?style=plastic&logo=netlify&logoColor=#00C7B7) ![Vercel](https://img.shields.io/badge/vercel-%23000000.svg?style=plastic&logo=vercel&logoColor=white) ![Azure](https://img.shields.io/badge/azure-%230072C6.svg?style=plastic&logo=microsoftazure&logoColor=white) ![Google Cloud](https://img.shields.io/badge/GoogleCloud-%234285F4.svg?style=plastic&logo=google-cloud&logoColor=white) ![Heroku](https://img.shields.io/badge/heroku-%23430098.svg?style=plastic&logo=heroku&logoColor=white) ![OpenStack](https://img.shields.io/badge/Openstack-%23f01742.svg?style=plastic&logo=openstack&logoColor=white) ![.Net](https://img.shields.io/badge/.NET-5C2D91?style=plastic&logo=.net&logoColor=white) ![Anaconda](https://img.shields.io/badge/Anaconda-%2344A833.svg?style=plastic&logo=anaconda&logoColor=white) ![Bootstrap](https://img.shields.io/badge/bootstrap-%238511FA.svg?style=plastic&logo=bootstrap&logoColor=white) ![Drupal](https://img.shields.io/badge/drupal-%230678BE.svg?style=plastic&logo=drupal&logoColor=white) ![Fastify](https://img.shields.io/badge/fastify-%23000000.svg?style=plastic&logo=fastify&logoColor=white) ![FastAPI](https://img.shields.io/badge/FastAPI-005571?style=plastic&logo=fastapi) ![Express.js](https://img.shields.io/badge/express.js-%23404d59.svg?style=plastic&logo=express&logoColor=%2361DAFB) ![jQuery](https://img.shields.io/badge/jquery-%230769AD.svg?style=plastic&logo=jquery&logoColor=white) ![JWT](https://img.shields.io/badge/JWT-black?style=plastic&logo=JSON%20web%20tokens) ![Nodemon](https://img.shields.io/badge/NODEMON-%23323330.svg?style=plastic&logo=nodemon&logoColor=%BBDEAD) ![NodeJS](https://img.shields.io/badge/node.js-6DA55F?style=plastic&logo=node.js&logoColor=white) ![Next JS](https://img.shields.io/badge/Next-black?style=plastic&logo=next.js&logoColor=white) ![NPM](https://img.shields.io/badge/NPM-%23CB3837.svg?style=plastic&logo=npm&logoColor=white) ![OpenCV](https://img.shields.io/badge/opencv-%23white.svg?style=plastic&logo=opencv&logoColor=white) ![React](https://img.shields.io/badge/react-%2320232a.svg?style=plastic&logo=react&logoColor=%2361DAFB) ![React Router](https://img.shields.io/badge/React_Router-CA4245?style=plastic&logo=react-router&logoColor=white) ![React Query](https://img.shields.io/badge/-React%20Query-FF4154?style=plastic&logo=react%20query&logoColor=white) ![React Hook Form](https://img.shields.io/badge/React%20Hook%20Form-%23EC5990.svg?style=plastic&logo=reacthookform&logoColor=white) ![Redux](https://img.shields.io/badge/redux-%23593d88.svg?style=plastic&logo=redux&logoColor=white) ![SASS](https://img.shields.io/badge/SASS-hotpink.svg?style=plastic&logo=SASS&logoColor=white) ![Socket.io](https://img.shields.io/badge/Socket.io-black?style=plastic&logo=socket.io&badgeColor=010101) ![TailwindCSS](https://img.shields.io/badge/tailwindcss-%2338B2AC.svg?style=plastic&logo=tailwind-css&logoColor=white) ![Styled Components](https://img.shields.io/badge/styled--components-DB7093?style=plastic&logo=styled-components&logoColor=white) ![Three js](https://img.shields.io/badge/threejs-black?style=plastic&logo=three.js&logoColor=white) ![Vue.js](https://img.shields.io/badge/vue.js-%2335495e.svg?style=plastic&logo=vuedotjs&logoColor=%234FC08D) ![Web3.js](https://img.shields.io/badge/web3.js-F16822?style=plastic&logo=web3.js&logoColor=white) ![WordPress](https://img.shields.io/badge/WordPress-%23117AC9.svg?style=plastic&logo=WordPress&logoColor=white) ![Apache](https://img.shields.io/badge/apache-%23D42029.svg?style=plastic&logo=apache&logoColor=white) ![Firebase](https://img.shields.io/badge/firebase-a08021?style=plastic&logo=firebase&logoColor=ffcd34) ![MySQL](https://img.shields.io/badge/mysql-4479A1.svg?style=plastic&logo=mysql&logoColor=white) ![MongoDB](https://img.shields.io/badge/MongoDB-%234ea94b.svg?style=plastic&logo=mongodb&logoColor=white) ![Postgres](https://img.shields.io/badge/postgres-%23316192.svg?style=plastic&logo=postgresql&logoColor=white) ![AmazonDynamoDB](https://img.shields.io/badge/Amazon%20DynamoDB-4053D6?style=plastic&logo=Amazon%20DynamoDB&logoColor=white) ![Adobe](https://img.shields.io/badge/adobe-%23FF0000.svg?style=plastic&logo=adobe&logoColor=white) ![Adobe After Effects](https://img.shields.io/badge/Adobe%20After%20Effects-9999FF.svg?style=plastic&logo=Adobe%20After%20Effects&logoColor=white) ![Adobe Photoshop](https://img.shields.io/badge/adobe%20photoshop-%2331A8FF.svg?style=plastic&logo=adobe%20photoshop&logoColor=white) ![Canva](https://img.shields.io/badge/Canva-%2300C4CC.svg?style=plastic&logo=Canva&logoColor=white) ![Figma](https://img.shields.io/badge/figma-%23F24E1E.svg?style=plastic&logo=figma&logoColor=white) ![Keras](https://img.shields.io/badge/Keras-%23D00000.svg?style=plastic&logo=Keras&logoColor=white) ![Matplotlib](https://img.shields.io/badge/Matplotlib-%23ffffff.svg?style=plastic&logo=Matplotlib&logoColor=black) ![NumPy](https://img.shields.io/badge/numpy-%23013243.svg?style=plastic&logo=numpy&logoColor=white) ![Pandas](https://img.shields.io/badge/pandas-%23150458.svg?style=plastic&logo=pandas&logoColor=white) ![Scipy](https://img.shields.io/badge/SciPy-%230C55A5.svg?style=plastic&logo=scipy&logoColor=%white) ![scikit-learn](https://img.shields.io/badge/scikit--learn-%23F7931E.svg?style=plastic&logo=scikit-learn&logoColor=white) ![TensorFlow](https://img.shields.io/badge/TensorFlow-%23FF6F00.svg?style=plastic&logo=TensorFlow&logoColor=white) ![PyTorch](https://img.shields.io/badge/PyTorch-%23EE4C2C.svg?style=plastic&logo=PyTorch&logoColor=white) ![GitLab](https://img.shields.io/badge/gitlab-%23181717.svg?style=plastic&logo=gitlab&logoColor=white) ![GitHub](https://img.shields.io/badge/github-%23121011.svg?style=plastic&logo=github&logoColor=white) ![Git](https://img.shields.io/badge/git-%23F05033.svg?style=plastic&logo=git&logoColor=white) ![Docker](https://img.shields.io/badge/docker-%230db7ed.svg?style=plastic&logo=docker&logoColor=white) ![Kubernetes](https://img.shields.io/badge/kubernetes-%23326ce5.svg?style=plastic&logo=kubernetes&logoColor=white) ![Meta](https://img.shields.io/badge/Meta-%230467DF.svg?style=plastic&logo=Meta&logoColor=white) ![Notion](https://img.shields.io/badge/Notion-%23000000.svg?style=plastic&logo=notion&logoColor=white) ![Power Bi](https://img.shields.io/badge/power_bi-F2C811?style=plastic&logo=powerbi&logoColor=black) ![Postman](https://img.shields.io/badge/Postman-FF6C37?style=plastic&logo=postman&logoColor=white) ![Portfolio](https://img.shields.io/badge/Portfolio-%23000000.svg?style=plastic&logo=firefox&logoColor=#FF7139)
-# 📊 GitHub Stats:
-![](https://github-readme-stats.vercel.app/api?username=monishpatalay&theme=radical&hide_border=false&include_all_commits=true&count_private=true)<br/>
-![](https://github-readme-streak-stats.herokuapp.com/?user=monishpatalay&theme=radical&hide_border=false)<br/>
-![](https://github-readme-stats.vercel.app/api/top-langs/?username=monishpatalay&theme=radical&hide_border=false&include_all_commits=true&count_private=true&layout=compact)
+<img src="dist/passport-identity.svg" width="415" alt="Passport of Monish Patalay. AI Engineer &amp; Full-Stack Developer. M.S. Computer Science, 2026, Cal State LA. California, USA."><img src="dist/passport-stamps.svg" width="415" alt="Builds intelligent systems and ships them end to end. Entry stamps for merged pull requests: taro, readest, kurrier.">
 
-## 🏆 GitHub Trophies
-![](https://github-profile-trophy.vercel.app/?username=monishpatalay&theme=radical&no-frame=false&no-bg=false&margin-w=4)
+<p>
+<picture>
+  <source media="(max-width: 900px)" srcset="dist/trunk-phone.svg">
+  <img src="dist/trunk.svg" width="100%" alt="Tech stack: Languages: TypeScript, Python, JavaScript, SQL. Frontend: React, Next.js, Tailwind CSS, Vite, Three.js, GSAP. Backend and data: Node.js, Express, FastAPI, PostgreSQL, Supabase, MongoDB, Redis, Kafka. AI and ML: PyTorch, TensorFlow, scikit-learn, FAISS, LightGBM, MediaPipe, OpenAI. Shipping: Docker, Vercel, Playwright.">
+</picture>
+</p>
 
-### ✍️ Random Dev Quote
-![](https://quotes-github-readme.vercel.app/api?type=vetical&theme=gruvbox)
+<p>
+<picture>
+  <source media="(max-width: 900px)" srcset="dist/board-phone.svg">
+  <img src="dist/board.svg" width="100%" alt="Pull request board. taro #19782 merged, readest #9230 merged, readest #9227 merged, kurrier #675 merged, expo #55945 open, ionic-framework #31979 open, payload #19447 open, mattermost #41426 open, tiptap #9097 open, signoz #13450 open, tinacms #8209 open, kurrier #687 open.">
+</picture>
+</p>
 
-### 🔝 Top Contributed Repo
-![](https://github-contributor-stats.vercel.app/api?username=monishpatalay&limit=5&theme=dark&combine_all_yearly_contributions=true)
+</div>
 
----
-[![](https://visitcount.itsvg.in/api?id=monishpatalay&icon=5&color=11)](https://visitcount.itsvg.in)
+<details>
+<summary>Open and merged pull requests, with links</summary>
 
-<!-- Proudly created with GPRM ( https://gprm.itsvg.in ) -->
+| Status | Date | Repository | Pull request |
+| --- | --- | --- | --- |
+| Merged | 29 DEC 2026 | NervJS/taro | [fix\(eslint\-config\-taro\): upgrade typescript\-eslint to v8 for TypeScript 6 support](https://github.com/NervJS/taro/pull/19782) |
+| Merged | 22 DEC 2026 | readest/readest | [fix\(library\): keep a delete made while a book uploads \(\#9229\)](https://github.com/readest/readest/pull/9230) |
+| Merged | 22 DEC 2026 | readest/readest | [fix\(library\): keep reading progress made while a book transfers \(\#9146\)](https://github.com/readest/readest/pull/9227) |
+| Merged | 07 NOV 2026 | kurrier\-org/kurrier | [feat: type workspace roles against the db enum \(\#551\)](https://github.com/kurrier-org/kurrier/pull/675) |
+| Open | 22 DEC 2026 | expo/expo | [\[router\] Focus the accessible group when a parent guard opens](https://github.com/expo/expo/pull/55945) |
+| Open | 22 DEC 2026 | ionic\-team/ionic\-framework | [fix\(modal\): update safe\-area padding when the footer changes](https://github.com/ionic-team/ionic-framework/pull/31979) |
+| Open | 08 NOV 2026 | payloadcms/payload | [fix\(ui\): skip empty doc controls icon buttons wrapper](https://github.com/payloadcms/payload/pull/19447) |
+| Open | 30 DEC 2026 | mattermost/mattermost | [Fixed mention badge staying after the message is deleted](https://github.com/mattermost/mattermost/pull/41426) |
+| Open | 22 DEC 2026 | ueberdosis/tiptap | [fix\(core\): let nested commands see earlier changes](https://github.com/ueberdosis/tiptap/pull/9097) |
+| Open | 06 NOV 2026 | SigNoz/signoz | [fix\(alerts\): move formatTime to the next unit when the value rounds up](https://github.com/SigNoz/signoz/pull/13450) |
+| Open | 22 DEC 2026 | tinacms/tinacms | [fix\(cli\): bind the datalayer server to 127\.0\.0\.1](https://github.com/tinacms/tinacms/pull/8209) |
+| Open | 23 DEC 2026 | kurrier\-org/kurrier | [fix\(db\): mount committed init files in dev compose \(\#546\)](https://github.com/kurrier-org/kurrier/pull/687) |
+| Merged | 05 NOV 2026 | monishpatalay/My\-Portfolio | [Teardown hover effect on the hero name](https://github.com/monishpatalay/My-Portfolio/pull/1) |
+
+</details>
+
+<div align="center">
+
+<a href="https://github.com/monishpatalay/pulse-feed"><img src="dist/pass-monishpatalay-pulse-feed.svg" width="415" alt="Pulse Feed. Short-video feed that re-ranks live as you like, watch or skip. Python, live at pulse-feed.monishpatalay.dev."></a> <a href="https://github.com/monishpatalay/lecture-copilot"><img src="dist/pass-monishpatalay-lecture-copilot.svg" width="415" alt="Lecture Copilot. Ask a lecture anything. Answers jump to the exact moment. TypeScript, live at lecture-copilot.monishpatalay.dev."></a> <a href="https://github.com/readest/readest"><img src="dist/pass-readest-readest.svg" width="415" alt="Readest, contributed to readest/readest. Two merged fixes to a cross-platform ebook reader. TypeScript, live at readest.com."></a> <a href="https://github.com/monishpatalay/Spotify-Library-Organizer-App"><img src="dist/pass-monishpatalay-spotify-library-organizer-app.svg" width="415" alt="Spotify Library Organizer. Sorts liked songs by mood and builds playlists from a prompt. TypeScript, live at spotify.monishpatalay.dev."></a> <a href="https://github.com/monishpatalay/Meal-Planner-AI-App"><img src="dist/pass-monishpatalay-meal-planner-ai-app.svg" width="415" alt="Meal Planner AI. Weekly meal plans written by Llama 3.3, with nutrition tracking. TypeScript, live at cook.monishpatalay.dev."></a> <a href="https://github.com/monishpatalay/Crop-Expert"><img src="dist/pass-monishpatalay-crop-expert.svg" width="415" alt="Crop Expert. Spots potato leaf disease from a photo, 94.9% test accuracy. Jupyter Notebook, live at crop-expert.monishpatalay.dev."></a>
+
+<p>
+<picture>
+  <source media="(max-width: 900px)" srcset="dist/window-phone.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="dist/window-night.svg">
+  <img src="dist/window-day.svg" width="100%" alt="483 contributions in the last year. 51 active days, busiest: 20 OCT with 50.">
+</picture>
+</p>
+
+</div>
