@@ -4,7 +4,7 @@
 <p>
 <picture>
   <source media="(max-width: 900px)" srcset="dist/orrery-phone.svg">
-  <img src="dist/orrery.svg" width="100%" alt="Monish Patalay, AI Engineer &amp; Full-Stack Developer, drawn as a sun with 6 pinned projects in orbit. 545 contributions, 13 pull requests raised, 5 merged.">
+  <img src="dist/orrery.svg" width="100%" alt="Monish Patalay, AI Engineer &amp; Full-Stack Developer, drawn as a sun with 6 pinned projects in orbit. 546 contributions, 13 pull requests raised, 5 merged.">
 </picture>
 </p>
 
@@ -61,7 +61,7 @@
 <p>
 <picture>
   <source media="(max-width: 900px)" srcset="dist/year-phone.svg">
-  <img src="dist/year.svg" width="100%" alt="485 contributions in the last year. Active days: 53. Busiest day: 20 Oct 2026, 49 contributions.">
+  <img src="dist/year.svg" width="100%" alt="486 contributions in the last year. Active days: 53. Busiest day: 20 Oct 2026, 49 contributions.">
 </picture>
 </p>
 
